@@ -106,7 +106,48 @@ public class ProductServiceImpl implements ProductService {
             return productMapper.toResponse(updatedProduct);
         }
 
-        @Override
+    @Override
+    @Transactional
+    public ProductResponse updateProductStatusAsInActive(
+            Long id) {
+
+        Product product = productRepository.findById(id)
+                .orElseThrow(() ->
+                        new ProductNotFoundException(
+                                "Product not found with ID: " + id
+                        )
+                );
+
+        product.setStatus(ProductStatus.INACTIVE);
+        product.setUpdatedAt(LocalDateTime.now());
+
+        Product updatedProduct = productRepository.save(product);
+
+        return productMapper.toResponse(updatedProduct);
+    }
+
+    @Override
+    @Transactional
+    public ProductResponse updateProductStatusAsDisContinued(
+            Long id) {
+
+        Product product = productRepository.findById(id)
+                .orElseThrow(() ->
+                        new ProductNotFoundException(
+                                "Product not found with ID: " + id
+                        )
+                );
+
+        product.setStatus(ProductStatus.DISCONTINUED);
+        product.setUpdatedAt(LocalDateTime.now());
+
+        Product updatedProduct = productRepository.save(product);
+
+        return productMapper.toResponse(updatedProduct);
+    }
+
+
+    @Override
         @Transactional
         public void deleteProduct(Long id) {
 

@@ -23,6 +23,10 @@ public interface ProductService {
                 UpdateProductRequest request
         );
 
+        ProductResponse updateProductStatusAsInActive(Long id);
+
+        ProductResponse updateProductStatusAsDisContinued(Long id);
+
         void deleteProduct(Long id);
 
         Page<ProductResponse> searchProducts(

@@ -98,4 +98,14 @@ public class ProductController {
                 )
         );
     }
+
+    @PatchMapping("/markInactive/{id}")
+    public ResponseEntity<ProductResponse> updateStatusAsInActive(@PathVariable Long id){
+        return ResponseEntity.ok(productService.updateProductStatusAsInActive(id));
+    }
+
+    @PatchMapping("/markDiscontinued/{id}")
+    public ResponseEntity<ProductResponse> updateStatusAsDiscontinued(@PathVariable Long id){
+        return ResponseEntity.ok(productService.updateProductStatusAsDisContinued(id));
+    }
 }
