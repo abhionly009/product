@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.stream.Stream;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -60,7 +61,7 @@ public class ProductServiceImpl implements ProductService {
         @Override
         public ProductResponse getProductById(Long id) {
 
-            Product product = productRepository.findById(id)
+            Product product = productRepository.findByIdAndStatus(id,ProductStatus.ACTIVE)
                     .orElseThrow(() ->
                             new ProductNotFoundException(
                                     "Product not found with ID: " + id
@@ -74,7 +75,7 @@ public class ProductServiceImpl implements ProductService {
         public Page<ProductResponse> getAllProducts(
                 Pageable pageable) {
 
-            return productRepository.findAll(pageable)
+            return productRepository.findByStatus(ProductStatus.ACTIVE,pageable)
                     .map(productMapper::toResponse);
         }
 
@@ -167,7 +168,7 @@ public class ProductServiceImpl implements ProductService {
                 Pageable pageable) {
 
             return productRepository
-                    .findByNameContainingIgnoreCase(keyword, pageable)
+                    .findByNameContainingIgnoreCaseAndStatus(keyword,ProductStatus.ACTIVE, pageable)
                     .map(productMapper::toResponse);
         }
 
